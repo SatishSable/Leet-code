@@ -1,15 +1,19 @@
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-// demo
-        for(int i = 0; i < nums.length; i++) {
-            for(int j = i + 1; j < nums.length; j++) {
+       ArrayList<Integer> list = new ArrayList<>();
 
-                if(nums[i] + nums[j] == target) {
-                    return new int[]{i, j};
-                }
+       for(int i = 0 ; i < nums.length;i++){
+        for(int j = i  + 1;  j < nums.length; j++){
+            if(nums[i] + nums[j] == target){
+                list.add(i);
+                list.add(j);
+                break;
             }
         }
-
-        return new int[]{-1, -1};
+        if(list.size() == 2){
+            break;
+        }
+       }
+       return new int[] {list.get(0) , list.get(1)}; 
     }
 }
